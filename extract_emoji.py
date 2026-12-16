@@ -41,7 +41,7 @@ for glyph_name, glyph_data in strike.glyphs.items():
     if unicode_val:
         try:
             name = unicodedata.name(chr(unicode_val)).replace(" ", "_").lower()
-        except:
+        except ValueError:
             name = f"u{unicode_val:04X}"
     else:
         name = glyph_name.replace(".", "_")

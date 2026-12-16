@@ -6,7 +6,7 @@ def get_name(unicode_val, glyph_name):
     if unicode_val:
         try:
             return unicodedata.name(chr(unicode_val)).replace(" ", "_").lower()
-        except:
+        except ValueError:
             return f"u{unicode_val:04X}"
     return glyph_name.replace(".", "_")
 
